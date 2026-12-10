@@ -1,6 +1,6 @@
 {
 	"name": "acemedia-map-block",
-	"version": "0.424.0",
+	"version": "0.425.0",
 	"description": "Ace Google Maps.",
 	"author": "Shane Rounce",
 	"license": "GPL-2.0-or-later",
@@ -11,7 +11,7 @@
 		"lint:js": "wp-scripts lint-js",
 		"watch-css": "sass --watch src/scss:assets/css",
 		"packages-update": "wp-scripts packages-update",
-		"plugin-zip": "wp-scripts plugin-zip",
+		"plugin-zip": "wp-scripts plugin-zip && rm -rf .zip-stage && mkdir -p .zip-stage/Ace-Google-Map-Block && unzip -q acemedia-map-block.zip -d .zip-stage/Ace-Google-Map-Block && rm acemedia-map-block.zip && (cd .zip-stage && zip -qrX ../Ace-Google-Map-Block.zip Ace-Google-Map-Block) && rm -rf .zip-stage",
 		"start": "wp-scripts start"
 	},
 	"devDependencies": {

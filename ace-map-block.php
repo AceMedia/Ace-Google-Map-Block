@@ -4,7 +4,7 @@
  * Description:       The modern way to handle Google Maps within Wordpress.
  * Requires at least: 6.6
  * Requires PHP:      7.2
- * Version:           0.424
+ * Version:           0.425
  * Author:            Shane Rounce
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -24,14 +24,19 @@ function create_blockacemedia_map_block_block_init() {
 }
 add_action( 'init', 'create_blockacemedia_map_block_block_init' );
 
+function acemedia_map_block_sanitize_switch($value) {
+    return empty($value) ? '' : '1';
+}
+
 function acemedia_map_block_register_settings() {
     // Register settings
-    register_setting('acemedia_map_block_settings', 'acemedia_map_block_api_key');
-    register_setting('acemedia_map_block_settings', 'acemedia_map_block_default_city');
-    register_setting('acemedia_map_block_settings', 'acemedia_map_block_disable_zoom');
-    register_setting('acemedia_map_block_settings', 'acemedia_map_block_disable_labels');
-    register_setting('acemedia_map_block_settings', 'acemedia_map_block_disable_ui_buttons');
-    register_setting('acemedia_map_block_settings', 'acemedia_map_block_disable_movement');
+    // Text settings are plain text; the switches are stored as '1' when on and '' when off, as before.
+    register_setting('acemedia_map_block_settings', 'acemedia_map_block_api_key', array('sanitize_callback' => 'sanitize_text_field'));
+    register_setting('acemedia_map_block_settings', 'acemedia_map_block_default_city', array('sanitize_callback' => 'sanitize_text_field'));
+    register_setting('acemedia_map_block_settings', 'acemedia_map_block_disable_zoom', array('sanitize_callback' => 'acemedia_map_block_sanitize_switch'));
+    register_setting('acemedia_map_block_settings', 'acemedia_map_block_disable_labels', array('sanitize_callback' => 'acemedia_map_block_sanitize_switch'));
+    register_setting('acemedia_map_block_settings', 'acemedia_map_block_disable_ui_buttons', array('sanitize_callback' => 'acemedia_map_block_sanitize_switch'));
+    register_setting('acemedia_map_block_settings', 'acemedia_map_block_disable_movement', array('sanitize_callback' => 'acemedia_map_block_sanitize_switch'));
 
     // Section for API Key and Default City
     add_settings_section(
