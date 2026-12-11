@@ -20,6 +20,6 @@ jobs:
     uses: AceMedia/Ace-Plugin-QA/.github/workflows/plugin-qa.yml@b1627802aa73f60ed95aee1d3858d620a5b18d46
     with:
       build: npm ci --no-audit --no-fund && npm run build && npm run plugin-zip
-      zip: Ace-Google-Map-Block.zip
+      zip: acemedia-map-block.zip
       wp: ${{ inputs.wp || '' }}
       qa-ref: b1627802aa73f60ed95aee1d3858d620a5b18d46

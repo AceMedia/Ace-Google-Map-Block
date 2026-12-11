@@ -11,7 +11,7 @@
 		"lint:js": "wp-scripts lint-js",
 		"watch-css": "sass --watch src/scss:assets/css",
 		"packages-update": "wp-scripts packages-update",
-		"plugin-zip": "wp-scripts plugin-zip && rm -rf .zip-stage && mkdir -p .zip-stage/Ace-Google-Map-Block && unzip -q acemedia-map-block.zip -d .zip-stage/Ace-Google-Map-Block && rm acemedia-map-block.zip && (cd .zip-stage && zip -qrX ../Ace-Google-Map-Block.zip Ace-Google-Map-Block) && rm -rf .zip-stage",
+		"plugin-zip": "wp-scripts plugin-zip && rm -rf .zip-stage && mkdir -p .zip-stage/unpacked && unzip -q acemedia-map-block.zip -d .zip-stage/unpacked && rm acemedia-map-block.zip && if [ \"$(ls -A .zip-stage/unpacked | wc -l)\" = 1 ] && [ -d .zip-stage/unpacked/acemedia-map-block ]; then mv .zip-stage/unpacked/acemedia-map-block .zip-stage/acemedia-map-block; else mv .zip-stage/unpacked .zip-stage/acemedia-map-block; fi && (cd .zip-stage && zip -qrX ../acemedia-map-block.zip acemedia-map-block) && rm -rf .zip-stage",
 		"start": "wp-scripts start"
 	},
 	"devDependencies": {
